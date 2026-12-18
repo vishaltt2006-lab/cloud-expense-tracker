@@ -1,4 +1,5 @@
 
+```yaml
 name: Expense Tracker CI/CD Pipeline
 
 on:
@@ -56,6 +57,17 @@ jobs:
           aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           aws-region: ap-southeast-2
 
+      - name: Verify AWS identity and SSM
+        run: |
+          echo "Checking AWS account:"
+          aws sts get-caller-identity
+
+          echo "Checking EC2 SSM registration:"
+          aws ssm describe-instance-information \
+            --filters "Key=InstanceIds,Values=i-069b22c6fef3c740c" \
+            --query "InstanceInformationList[].{InstanceId:InstanceId,PingStatus:PingStatus}" \
+            --output table
+
       - name: Deploy application on EC2
         run: |
           COMMAND_ID=$(aws ssm send-command \
@@ -77,4 +89,4 @@ jobs:
             --instance-id "i-069b22c6fef3c740c" \
             --query "StandardOutputContent" \
             --output text
-
+```
