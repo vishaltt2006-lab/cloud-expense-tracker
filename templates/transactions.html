@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% set page_title = "Transactions" %}
+{% set page_description = "View, search, filter and manage your transactions." %}
+
+{% block content %}
+        <section class="panel recent-panel" id="transactions">
+            <div class="panel-heading">
+                <div>
+                    <h2>Recent Transactions</h2>
+                    <p>Your latest income and expenses</p>
+                </div>
+                <span class="period-label">Transaction history</span>
+            </div>
+
+            <!-- Transaction Search and Filters -->
+            <div class="transaction-filters">
+                <input
+                    type="search"
+                    id="transaction-search"
+                    placeholder="Search description..."
+                >
+
+                <select id="filter-type">
+                    <option value="">All Types</option>
+                    <option value="income">Income</option>
+                    <option value="expense">Expense</option>
+                </select>
+
+                <select id="filter-category">
+                    <option value="">All Categories</option>
+                </select>
+
+                <input type="date" id="filter-date-from" title="From date">
+                <input type="date" id="filter-date-to" title="To date">
+
+                <button type="button" id="clear-filters">
+                    Clear Filters
+                </button>
+            </div>
+
+            <!-- Edit Transaction Form -->
+            <section id="edit-transaction-panel"
+                     class="edit-transaction-panel"
+                     hidden>
+
+                <h3>Edit Transaction</h3>
+
+                <form id="edit-transaction-form">
+                    <input type="hidden" id="edit-transaction-id">
+
+                    <select id="edit-type" required>
+                        <option value="income">Income</option>
+                        <option value="expense">Expense</option>
+                    </select>
+
+                    <input
+                        type="number"
+                        id="edit-amount"
+                        min="0.01"
+                        step="0.01"
+                        placeholder="Amount"
+                        required
+                    >
+
+                    <select id="edit-category" required>
+                        <option value="">Select Category</option>
+                    </select>
+
+                    <input type="date" id="edit-date" required>
+
+                    <input
+                        type="text"
+                        id="edit-description"
+                        maxlength="255"
+                        placeholder="Description"
+                        required
+                    >
+
+                    <button type="submit">Update Transaction</button>
+                    <button type="button" id="cancel-edit">Cancel</button>
+                </form>
+            </section>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Description</th>
+                            <th>Category</th>
+                            <th>Date</th>
+                            <th>Type</th>
+                            <th>Amount</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="transaction-list">
+                        <tr>
+                            <td colspan="6" class="empty">
+                                Loading transactions...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+{% endblock %}

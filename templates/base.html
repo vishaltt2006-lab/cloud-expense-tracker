@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>ExpenseFlow | {{ page_title|default('Dashboard') }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">E</div>
+            <h2>Expense<span>Flow</span></h2>
+        </div>
+
+        <p class="menu-title">WORKSPACE</p>
+
+        <nav class="sidebar-nav">
+
+            <a class="{{ 'active' if active_page == 'dashboard' else '' }}"
+               href="/">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a class="{{ 'active' if active_page == 'transactions' else '' }}"
+               href="/transactions">
+                <span>⇄</span> Transactions
+            </a>
+
+            <a class="{{ 'active' if active_page == 'add-transaction' else '' }}"
+               href="/add-transaction">
+                <span>＋</span> Add Transaction
+            </a>
+
+            <a class="{{ 'active' if active_page == 'budgets' else '' }}"
+               href="/budgets">
+                <span>◷</span> Budgets
+            </a>
+
+            <a href="#">
+                <span>▥</span> Reports & Analytics
+            </a>
+
+            <a href="#">
+                <span>▤</span> Categories
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <p class="menu-title">PREFERENCES</p>
+
+            <a href="#">
+                <span>⚙</span> Settings
+            </a>
+
+            <div class="sidebar-profile">
+                <div class="profile-avatar">
+                    {{ current_user.name[:1]|upper }}
+                </div>
+
+                <div class="profile-info">
+                    <strong>{{ current_user.name }}</strong>
+                    <small>Personal Account</small>
+                </div>
+            </div>
+
+        </div>
+
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <div class="page-heading">
+                <p class="breadcrumb">WORKSPACE / {{ page_title|default('DASHBOARD')|upper }}</p>
+
+                <h1>
+                    {{ page_title|default('Dashboard') }}
+                    <span class="heading-dot">.</span>
+                </h1>
+
+                <p>{{ page_description|default('Manage your finances with ExpenseFlow.') }}</p>
+            </div>
+
+            <div class="header-actions">
+
+                <form method="POST" action="{{ url_for('logout') }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="delete-btn">Logout</button>
+                </form>
+
+            </div>
+
+        </header>
+
+        {% block content %}{% endblock %}
+
+        <footer class="app-footer">
+            <span>© 2026 ExpenseFlow</span>
+            <span>Manage money. Build your future.</span>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+
+{% block extra_js %}{% endblock %}
+
+</body>
+</html>

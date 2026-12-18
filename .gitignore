@@ -17,3 +17,6 @@ venv/
 *.pem
 *.key
 credentials/
+
+# Local database backups
+backups/
