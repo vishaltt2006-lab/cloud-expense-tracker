@@ -1,4 +1,3 @@
-
 services:
 
   db:
@@ -26,7 +25,7 @@ services:
       retries: 10
 
   web:
-    build: .
+    image: ${APP_IMAGE}
     container_name: expense-tracker-app
     restart: unless-stopped
 
@@ -46,4 +45,3 @@ services:
 
 volumes:
   mysql_data:
-
